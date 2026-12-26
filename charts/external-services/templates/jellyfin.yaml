@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jellyfin
+  namespace: infra
+spec:
+  type: ExternalName
+  externalName: 10.0.40.3
+  ports:
+    - name: http
+      port: 8096
+      targetPort: 8096
+
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: jellyfin-index
+  namespace: infra
+spec:
+  redirectRegex:
+    regex: '^https://jellyfin\.thenasus\.com(?:/|/web/?)$'
+    replacement: 'https://jellyfin.thenasus.com/web/index.html'
+
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: jellyfin
+  namespace: infra
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`jellyfin.thenasus.com`)
+      kind: Rule
+      middlewares:
+        - name: jellyfin-index
+      services:
+        - name: jellyfin
+          port: 8096
+  tls:
+    certResolver: letsencrypt

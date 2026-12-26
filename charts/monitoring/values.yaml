@@ -18,7 +18,6 @@ extraProbes:
   - { name: dash, public: https://dash.thenasus.com }
   - { name: dockhand, public: https://dockhands.thenasus.com }
   - { name: homarr, public: https://homarr.thenasus.com }
-  - { name: jellyfin, public: https://jellyfin.thenasus.com }
   - { name: prowlarr, public: https://prowlarr.thenasus.com }
   - { name: radarr, public: https://radarr.thenasus.com }
   - { name: readarr, public: https://readarr.thenasus.com }
