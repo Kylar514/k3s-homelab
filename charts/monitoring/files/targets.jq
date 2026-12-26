@@ -24,7 +24,7 @@
       else [$pods[]
             | select(.metadata.namespace == $svc.metadata.namespace)
             | select((.metadata.labels // {}) as $l | all($sel | to_entries[]; $l[.key] == .value))
-            | ([.spec.containers[].name | select(. == $svc.metadata.name)] | first // .spec.containers[0].name)] | first
+            | (([.spec.containers[].name | select(. == $svc.metadata.name)] | first) // .spec.containers[0].name)] | first
       end;
 
   def app($svc):
