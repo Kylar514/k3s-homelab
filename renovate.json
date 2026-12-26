@@ -3,9 +3,8 @@
   "extends": [
     "config:recommended"
   ],
-  "timezone": "America/New_York",
-  "schedule": [
-    "before 6am on Monday"
+  "reviewers": [
+    "Kylar514"
   ],
   "prConcurrentLimit": 5,
   "kubernetes": {
