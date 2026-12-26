@@ -176,11 +176,47 @@
       "options": { "sortBy": [ { "displayName": "name" } ] }
     },
 
-    { "type": "row", "title": "nasus storage", "collapsed": false, "gridPos": { "x": 0, "y": 44, "w": 24, "h": 1 }, "panels": [] },
+    { "type": "row", "title": "nasus", "collapsed": false, "gridPos": { "x": 0, "y": 44, "w": 24, "h": 1 }, "panels": [] },
+    {
+      "type": "timeseries",
+      "title": "CPU",
+      "gridPos": { "x": 0, "y": 45, "w": 12, "h": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "1 - avg(rate(node_cpu_seconds_total{instance=\"nasus\", mode=\"idle\"}[5m]))", "legendFormat": "CPU" }
+      ],
+      "options": { "legend": { "displayMode": "list", "placement": "bottom", "calcs": ["lastNotNull", "max"] } },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit", "min": 0, "max": 1,
+          "custom": { "fillOpacity": 15, "lineWidth": 2, "showPoints": "never" },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "orange", "value": 0.8 }, { "color": "red", "value": 0.95 } ] },
+          "color": { "mode": "thresholds" }
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "RAM",
+      "gridPos": { "x": 12, "y": 45, "w": 12, "h": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "1 - node_memory_MemAvailable_bytes{instance=\"nasus\"} / node_memory_MemTotal_bytes{instance=\"nasus\"}", "legendFormat": "RAM" }
+      ],
+      "options": { "legend": { "displayMode": "list", "placement": "bottom", "calcs": ["lastNotNull", "max"] } },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit", "min": 0, "max": 1,
+          "custom": { "fillOpacity": 15, "lineWidth": 2, "showPoints": "never" },
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "orange", "value": 0.8 }, { "color": "red", "value": 0.95 } ] },
+          "color": { "mode": "thresholds" }
+        }
+      }
+    },
     {
       "type": "table",
       "title": "Filesystems",
-      "gridPos": { "x": 0, "y": 45, "w": 14, "h": 8 },
+      "gridPos": { "x": 0, "y": 51, "w": 14, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         { "refId": "A", "expr": "node_filesystem_size_bytes{instance=\"nasus\", fstype=~\"ext4|xfs|btrfs\", mountpoint!~\"/boot.*\"}", "instant": true, "format": "table" },
@@ -208,7 +244,7 @@
     {
       "type": "stat",
       "title": "md0 disks",
-      "gridPos": { "x": 14, "y": 45, "w": 5, "h": 8 },
+      "gridPos": { "x": 14, "y": 51, "w": 5, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         { "refId": "A", "expr": "node_md_disks{instance=\"nasus\", device=\"md0\", state=\"active\"}", "legendFormat": "active", "instant": true },
@@ -226,7 +262,7 @@
     {
       "type": "table",
       "title": "Disk health (SMART)",
-      "gridPos": { "x": 19, "y": 45, "w": 5, "h": 8 },
+      "gridPos": { "x": 19, "y": 51, "w": 5, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         { "refId": "A", "expr": "smartctl_device_smart_status{instance=\"nasus\"}", "instant": true, "format": "table" },
@@ -247,12 +283,12 @@
     },
 
     {
-      "type": "row", "title": "Logs", "collapsed": true, "gridPos": { "x": 0, "y": 53, "w": 24, "h": 1 },
+      "type": "row", "title": "Logs", "collapsed": true, "gridPos": { "x": 0, "y": 59, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "logs",
           "title": "Errors across everything (open in Explore to dig in)",
-          "gridPos": { "x": 0, "y": 54, "w": 24, "h": 14 },
+          "gridPos": { "x": 0, "y": 60, "w": 24, "h": 14 },
           "datasource": { "type": "loki", "uid": "loki" },
           "targets": [ { "refId": "A", "expr": "{host=~\".+\", container!=\"blackbox-exporter\"} |~ \"(?i)\\\\b(error|fatal|panic|exception)\\\\b\"" } ],
           "options": { "showTime": true, "wrapLogMessage": true, "sortOrder": "Descending" }

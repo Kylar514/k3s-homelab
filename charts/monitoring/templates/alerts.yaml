@@ -40,7 +40,7 @@ spec:
           annotations:
             summary: '{{ "{{ $labels.device }}" }} on {{ "{{ $labels.instance }}" }}: {{ "{{ $labels.attribute_name }}" }} rising - disk is wearing out'
         - alert: FilesystemFull
-          expr: 1 - node_filesystem_avail_bytes{fstype!~"tmpfs|squashfs|overlay"} / node_filesystem_size_bytes > 0.85
+          expr: 1 - node_filesystem_avail_bytes{fstype!~"tmpfs|squashfs|overlay|nfs|nfs4"} / node_filesystem_size_bytes > 0.85
           for: 15m
           labels: { severity: warning }
           annotations:
@@ -49,7 +49,7 @@ spec:
       rules:
         - alert: VMStopped
           # only guests set to start at boot are supposed to be running
-          expr: pve_up{id=~"qemu/.*|lxc/.*"} == 0 and on(id) pve_onboot_status == 1
+          expr: pve_up{id=~"qemu/.*|lxc/.*", id!~"qemu/9..."} == 0 and on(id) pve_onboot_status == 1
           for: 5m
           labels: { severity: warning }
           annotations:

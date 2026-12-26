@@ -17,14 +17,14 @@
     then [$containers[] | select(any(.ports[]; . == ($port | tostring))) | .name] | first
     else null end;
 
-# first container of a pod behind this Service (so names line up with workloads)
+# container of a pod behind this Service matching its name, else the first container
   def podname($svc):
     ($svc.spec.selector // {}) as $sel
     | if ($sel | length) == 0 then null
       else [$pods[]
             | select(.metadata.namespace == $svc.metadata.namespace)
             | select((.metadata.labels // {}) as $l | all($sel | to_entries[]; $l[.key] == .value))
-            | .spec.containers[0].name] | first
+            | ([.spec.containers[].name | select(. == $svc.metadata.name)] | first // .spec.containers[0].name)] | first
       end;
 
   def app($svc):

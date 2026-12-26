@@ -13,16 +13,7 @@ discovery:
 # Routes the discovery can't see: the docker Traefik on nasus (going away) and
 # non-container hosts. `name` must match the `docker ps` name to share a row.
 # Delete an entry once its route lives in k3s (external-services or a chart).
-extraProbes:
-  - { name: cloud, public: https://cloud.thenasus.com }
-  - { name: dash, public: https://dash.thenasus.com }
-  - { name: dockhand, public: https://dockhands.thenasus.com }
-  - { name: homarr, public: https://homarr.thenasus.com }
-  - { name: prowlarr, public: https://prowlarr.thenasus.com }
-  - { name: radarr, public: https://radarr.thenasus.com }
-  - { name: readarr, public: https://readarr.thenasus.com }
-  - { name: seerr, public: https://seerr.thenasus.com }
-  - { name: sonarr, public: https://sonarr.thenasus.com }
+extraProbes: []
 
 dnsProbes:
   - { name: adguard, target: '10.0.40.3:53' }
