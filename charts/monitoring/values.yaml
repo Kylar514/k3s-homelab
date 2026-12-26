@@ -23,8 +23,6 @@ extraProbes:
   - { name: readarr, public: https://readarr.thenasus.com }
   - { name: seerr, public: https://seerr.thenasus.com }
   - { name: sonarr, public: https://sonarr.thenasus.com }
-  - { name: proxmox, public: https://proxmox.thenasus.com, location: pve }
-  - { name: udm, public: https://udm.thenasus.com, location: udm }
 
 dnsProbes:
   - { name: adguard, target: '10.0.40.3:53' }
