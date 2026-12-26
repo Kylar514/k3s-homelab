@@ -7,12 +7,12 @@ dependencies:
   version: 11.22.0
 - name: loki
   repository: https://grafana.github.io/helm-charts
-  version: 7.7.0
+  version: 7.8.0
 - name: alloy
   repository: https://grafana.github.io/helm-charts
   version: 1.17.0
 - name: prometheus-pve-exporter
   repository: https://charts.christianhuth.de
   version: 2.12.1
-digest: sha256:d60bec40bb244cabae5e233e67d8c7b1d62383cb7301329135cbee3df7c8c488
-generated: "2026-12-26T01:46:06.970838271Z"
+digest: sha256:593d5ef826c3d5630feba1414972b847068cfb80b81a5f9ec921d3de20a8cfaf
+generated: "2026-12-26T01:51:18.592249802Z"
