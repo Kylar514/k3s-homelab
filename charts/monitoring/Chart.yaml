@@ -16,5 +16,5 @@ dependencies:
     version: 1.17.0
     repository: https://grafana.github.io/helm-charts
   - name: prometheus-pve-exporter
-    version: 2.12.1
+    version: 2.13.0
     repository: https://charts.christianhuth.de
