@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "America/New_York",
+  "schedule": [
+    "before 6am on Monday"
+  ],
+  "prConcurrentLimit": 5,
+  "kubernetes": {
+    "managerFilePatterns": [
+      "/^charts/.+/templates/.+\\.ya?ml$/"
+    ]
+  }
+}
