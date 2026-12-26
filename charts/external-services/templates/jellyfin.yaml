@@ -20,7 +20,7 @@ metadata:
 spec:
   redirectRegex:
     regex: '^https://jellyfin\.thenasus\.com(?:/|/web/?)$'
-    replacement: 'https://jellyfin.thenasus.com/web/index.html'
+    replacement: 'https://jellyfin.thenasus.com/web/index.html#/home'
 
 ---
 apiVersion: traefik.io/v1alpha1
