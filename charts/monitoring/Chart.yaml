@@ -7,7 +7,7 @@ dependencies:
     version: 93.11.1
     repository: https://prometheus-community.github.io/helm-charts
   - name: prometheus-blackbox-exporter
-    version: 11.22.0
+    version: 11.26.2
     repository: https://prometheus-community.github.io/helm-charts
   - name: loki
     version: 7.7.0
