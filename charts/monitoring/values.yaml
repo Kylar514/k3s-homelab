@@ -5,7 +5,7 @@
 # traefik down + direct up = Traefik/DNS problem. Both down = the app is down.
 discovery:
   schedule: '*/5 * * * *'
-  image: alpine/k8s:1.32.13
+  image: alpine/k8s:1.38.0
   pveUrl: https://10.0.40.7:8006
   # first one is used for direct checks of published container ports
   nasusIPs: [10.0.40.5, 10.0.40.3]
