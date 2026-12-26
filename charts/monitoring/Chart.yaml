@@ -4,10 +4,10 @@ description: Metrics, logs, uptime checks and alerts for the homelab
 version: 0.1.0
 dependencies:
   - name: kube-prometheus-stack
-    version: 93.11.1
+    version: 96.9.3
     repository: https://prometheus-community.github.io/helm-charts
   - name: prometheus-blackbox-exporter
-    version: 11.22.0
+    version: 12.1.1
     repository: https://prometheus-community.github.io/helm-charts
   - name: loki
     version: 7.7.0
