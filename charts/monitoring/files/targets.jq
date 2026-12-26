@@ -63,7 +63,8 @@
     | (.namespace // $r.metadata.namespace) as $ns | .name as $sn
     | ([$svcs[] | select(.metadata.name == $sn and .metadata.namespace == $ns)] | first) as $s
     | (if $s then app($s) else {name: $sn, location: ("k3s/" + $ns)} end) as $a
-    | $hosts[] | {target: "https://\(.)", name: $a.name, location: $a.location, host: .} ]
+    | ($r.metadata.annotations["monitoring.homelab/probe-path"]? // "") as $path
+    | $hosts[] | {target: "https://\(.)\($path)", name: $a.name, location: $a.location, host: .} ]
   + [ $extra[] | { target: .public, name: .name, location: (.location // "nasus"),
                    host: (.public | sub("^https?://"; "") | sub("/.*"; "")) } ]
 | unique_by(.target) as $http

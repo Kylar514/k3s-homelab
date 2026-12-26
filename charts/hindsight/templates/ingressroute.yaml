@@ -20,6 +20,8 @@ kind: IngressRoute
 metadata:
   name: hindsight-api
   namespace: apps
+  annotations:
+    monitoring.homelab/probe-path: /health
 spec:
   entryPoints:
     - websecure
