@@ -6,10 +6,40 @@
   "reviewers": [
     "Kylar514"
   ],
+  "minimumReleaseAge": "3 days",
   "prConcurrentLimit": 5,
   "kubernetes": {
     "managerFilePatterns": [
       "/^charts/.+/templates/.+\\.ya?ml$/"
     ]
-  }
+  },
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true,
+      "automergeType": "branch"
+    },
+    {
+      "matchFileNames": [
+        "charts/monitoring/Chart.yaml"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "monitoring minor/patch"
+    },
+    {
+      "matchFileNames": [
+        "charts/monitoring/Chart.yaml"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "monitoring major"
+    }
+  ]
 }
