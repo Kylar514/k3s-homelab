@@ -219,7 +219,7 @@
     {
       "type": "table",
       "title": "Downloading",
-      "gridPos": { "x": 0, "y": 20, "w": 12, "h": 6 },
+      "gridPos": { "x": 0, "y": 20, "w": 24, "h": 5 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "qbittorrent" },
       "targets": [
         {
@@ -239,16 +239,19 @@
           ]
         }
       ],
+      "transformations": [
+        { "id": "organize", "options": { "indexByName": { "name": 0, "progress": 1, "DL": 2, "size": 3, "ETA": 4 } } }
+      ],
       "fieldConfig": {
         "defaults": { "noValue": "–", "custom": { "align": "left" } },
         "overrides": [
           { "matcher": { "id": "byName", "options": "progress" }, "properties": [
-            { "id": "unit", "value": "percentunit" }, { "id": "min", "value": 0 }, { "id": "max", "value": 1 }, { "id": "custom.width", "value": 140 },
+            { "id": "unit", "value": "percentunit" }, { "id": "min", "value": 0 }, { "id": "max", "value": 1 }, { "id": "custom.width", "value": 200 },
             { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "basic" } },
             { "id": "thresholds", "value": { "mode": "absolute", "steps": [ { "color": "blue", "value": null }, { "color": "green", "value": 1 } ] } } ] },
-          { "matcher": { "id": "byName", "options": "DL" }, "properties": [ { "id": "unit", "value": "Bps" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 100 } ] },
-          { "matcher": { "id": "byName", "options": "size" }, "properties": [ { "id": "unit", "value": "bytes" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 90 } ] },
-          { "matcher": { "id": "byName", "options": "ETA" }, "properties": [ { "id": "unit", "value": "s" }, { "id": "decimals", "value": 0 }, { "id": "custom.width", "value": 85 } ] }
+          { "matcher": { "id": "byName", "options": "DL" }, "properties": [ { "id": "unit", "value": "Bps" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 110 } ] },
+          { "matcher": { "id": "byName", "options": "size" }, "properties": [ { "id": "unit", "value": "bytes" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 100 } ] },
+          { "matcher": { "id": "byName", "options": "ETA" }, "properties": [ { "id": "unit", "value": "s" }, { "id": "decimals", "value": 0 }, { "id": "custom.width", "value": 100 } ] }
         ]
       },
       "options": { "cellHeight": "sm", "sortBy": [ { "displayName": "progress", "desc": true } ] }
@@ -256,7 +259,7 @@
     {
       "type": "table",
       "title": "Completed / Seeding",
-      "gridPos": { "x": 12, "y": 20, "w": 12, "h": 6 },
+      "gridPos": { "x": 0, "y": 25, "w": 24, "h": 6 },
       "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "qbittorrent" },
       "targets": [
         {
@@ -276,20 +279,23 @@
           ]
         }
       ],
+      "transformations": [
+        { "id": "organize", "options": { "indexByName": { "name": 0, "size": 1, "ratio": 2, "UL": 3, "state": 4 } } }
+      ],
       "fieldConfig": {
         "defaults": { "noValue": "–", "custom": { "align": "left" } },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "size" }, "properties": [ { "id": "unit", "value": "bytes" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 90 } ] },
-          { "matcher": { "id": "byName", "options": "ratio" }, "properties": [ { "id": "decimals", "value": 2 }, { "id": "custom.width", "value": 70 } ] },
-          { "matcher": { "id": "byName", "options": "UL" }, "properties": [ { "id": "unit", "value": "Bps" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 95 } ] },
-          { "matcher": { "id": "byName", "options": "state" }, "properties": [ { "id": "custom.width", "value": 95 } ] }
+          { "matcher": { "id": "byName", "options": "size" }, "properties": [ { "id": "unit", "value": "bytes" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 100 } ] },
+          { "matcher": { "id": "byName", "options": "ratio" }, "properties": [ { "id": "decimals", "value": 2 }, { "id": "custom.width", "value": 80 } ] },
+          { "matcher": { "id": "byName", "options": "UL" }, "properties": [ { "id": "unit", "value": "Bps" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 110 } ] },
+          { "matcher": { "id": "byName", "options": "state" }, "properties": [ { "id": "custom.width", "value": 110 } ] }
         ]
       },
       "options": { "cellHeight": "sm", "sortBy": [ { "displayName": "UL", "desc": true } ] }
     },
 
     {
-      "type": "row", "title": "Active alerts", "collapsed": true, "gridPos": { "x": 0, "y": 26, "w": 24, "h": 1 },
+      "type": "row", "title": "Active alerts", "collapsed": true, "gridPos": { "x": 0, "y": 31, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "table",
@@ -316,7 +322,7 @@
     },
 
     {
-      "type": "row", "title": "Apps (details)", "collapsed": true, "gridPos": { "x": 0, "y": 27, "w": 24, "h": 1 },
+      "type": "row", "title": "Apps (details)", "collapsed": true, "gridPos": { "x": 0, "y": 32, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "table",
@@ -358,7 +364,7 @@
     },
 
     {
-      "type": "row", "title": "Proxmox VMs", "collapsed": true, "gridPos": { "x": 0, "y": 28, "w": 24, "h": 1 },
+      "type": "row", "title": "Proxmox VMs", "collapsed": true, "gridPos": { "x": 0, "y": 33, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "table",
@@ -406,7 +412,7 @@
     },
 
     {
-      "type": "row", "title": "nasus", "collapsed": true, "gridPos": { "x": 0, "y": 29, "w": 24, "h": 1 },
+      "type": "row", "title": "nasus", "collapsed": true, "gridPos": { "x": 0, "y": 34, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "timeseries",
@@ -516,7 +522,7 @@
     },
 
     {
-      "type": "row", "title": "Logs", "collapsed": true, "gridPos": { "x": 0, "y": 30, "w": 24, "h": 1 },
+      "type": "row", "title": "Logs", "collapsed": true, "gridPos": { "x": 0, "y": 35, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "logs",
