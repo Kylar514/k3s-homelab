@@ -18,10 +18,13 @@ extraProbes: []
 dnsProbes:
   - { name: adguard, target: '10.0.40.3:53' }
 
-# Hosts outside k8s running exporters (docker-services/infra/monitoring-agent)
+# Hosts outside k8s running exporters (docker-services/infra/monitoring-agent or apt)
 externalHosts:
   - name: nasus
     address: 10.0.40.3
+  - name: azir-01
+    address: 10.0.40.11
+    exporters: [node-exporter]
 
 externalSecret:
   grafanaKey: secret/grafana

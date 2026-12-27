@@ -50,8 +50,10 @@ metadata:
 spec:
   staticConfigs:
     {{- range $.Values.externalHosts }}
+    {{- if or (not .exporters) (has $job .exporters) }}
     - targets: ['{{ .address }}:{{ $port }}']
       labels: { host: {{ .name | quote }} }
+    {{- end }}
     {{- end }}
   relabelings:
     # instance=nasus instead of an IP, so dashboards read nicely
