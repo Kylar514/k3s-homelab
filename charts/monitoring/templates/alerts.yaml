@@ -39,12 +39,6 @@ spec:
           labels: { severity: warning }
           annotations:
             summary: '{{ "{{ $labels.device }}" }} on {{ "{{ $labels.instance }}" }}: {{ "{{ $labels.attribute_name }}" }} rising - disk is wearing out'
-        - alert: FilesystemFull
-          expr: 1 - node_filesystem_avail_bytes{fstype!~"tmpfs|squashfs|overlay|nfs|nfs4"} / node_filesystem_size_bytes > 0.85
-          for: 15m
-          labels: { severity: warning }
-          annotations:
-            summary: '{{ "{{ $labels.mountpoint }}" }} on {{ "{{ $labels.instance }}" }} is {{ "{{ $value | humanizePercentage }}" }} full'
     - name: proxmox
       rules:
         - alert: VMStopped

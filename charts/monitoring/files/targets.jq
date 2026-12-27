@@ -44,6 +44,7 @@
 # direct = TCP connect to every Service port and every published nasus port
 [ $svcs[]
   | select(.spec.type == "ExternalName" or .spec.clusterIP != "None")
+  | select(.metadata.name | test("^argocd-(dex-server|applicationset-controller)") | not)
   | . as $s | app($s) as $a
   | $s.spec.ports[]? | select((.protocol // "TCP") == "TCP")
   | { target: (if $s.spec.type == "ExternalName"
