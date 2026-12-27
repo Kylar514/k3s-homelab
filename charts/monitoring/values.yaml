@@ -25,6 +25,9 @@ externalHosts:
   - name: azir-01
     address: 10.0.40.11
     exporters: [node-exporter]
+  - name: bagend-01
+    address: 10.0.40.14
+    exporters: [node-exporter]
 
 externalSecret:
   grafanaKey: secret/grafana

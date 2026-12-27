@@ -109,13 +109,13 @@
         },
         {
           "refId": "C",
-          "expr": "max by (name) (label_replace((1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info), \"name\", \"$1\", \"nodename\", \"(.*)\")) or max by (name) ((pve_memory_usage_bytes / pve_memory_size_bytes) * on(id) group_left(name) (pve_guest_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"} or pve_node_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"}))",
+          "expr": "max by (name) (label_replace(label_replace((1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info), \"name\", \"$1\", \"nodename\", \"(.*)\"), \"name\", \"$1\", \"host\", \"(.+)\")) or max by (name) ((pve_memory_usage_bytes / pve_memory_size_bytes) * on(id) group_left(name) (pve_guest_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"} or pve_node_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"}))",
           "instant": true,
           "format": "table"
         },
         {
           "refId": "D",
-          "expr": "max by (name) (label_replace((1 - node_memory_MemFree_bytes / node_memory_MemTotal_bytes) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info), \"name\", \"$1\", \"nodename\", \"(.*)\")) or max by (name) ((pve_memory_usage_bytes / pve_memory_size_bytes) * on(id) group_left(name) (pve_guest_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"} or pve_node_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"}))",
+          "expr": "max by (name) (label_replace(label_replace((1 - node_memory_MemFree_bytes / node_memory_MemTotal_bytes) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info), \"name\", \"$1\", \"nodename\", \"(.*)\"), \"name\", \"$1\", \"host\", \"(.+)\")) or max by (name) ((pve_memory_usage_bytes / pve_memory_size_bytes) * on(id) group_left(name) (pve_guest_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"} or pve_node_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"}))",
           "instant": true,
           "format": "table"
         }
