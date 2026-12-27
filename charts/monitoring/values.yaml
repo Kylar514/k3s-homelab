@@ -47,14 +47,12 @@ kube-prometheus-stack:
       kubeSchedulerRecording: false
       kubeControllerManager: false
       kubeProxy: false
+    disabled:
+      NodeFilesystemSpaceFillingUp: true
   prometheusOperator:
     # Helm-hook based cert jobs fight with ArgoCD
     admissionWebhooks: { enabled: false }
     tls: { enabled: false }
-  prometheus-node-exporter:
-    extraArgs:
-      - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|var/lib/docker/.+|var/lib/kubelet/.+)($|/)
-      - --collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nfs|nfs4|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs)$
   prometheus:
     prometheusSpec:
       retention: 15d

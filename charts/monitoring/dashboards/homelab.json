@@ -147,7 +147,7 @@
     {
       "type": "stat",
       "title": "Downloading",
-      "gridPos": { "x": 0, "y": 17, "w": 4, "h": 3 },
+      "gridPos": { "x": 0, "y": 17, "w": 5, "h": 3 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [ { "refId": "A", "expr": "sum(qbittorrent_torrents_downloading) or vector(0)", "instant": true } ],
       "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
@@ -162,7 +162,7 @@
     {
       "type": "stat",
       "title": "Seeding",
-      "gridPos": { "x": 4, "y": 17, "w": 4, "h": 3 },
+      "gridPos": { "x": 5, "y": 17, "w": 4, "h": 3 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [ { "refId": "A", "expr": "sum(qbittorrent_torrents_seeding) or vector(0)", "instant": true } ],
       "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
@@ -176,7 +176,7 @@
     {
       "type": "stat",
       "title": "DL Speed",
-      "gridPos": { "x": 8, "y": 17, "w": 6, "h": 3 },
+      "gridPos": { "x": 9, "y": 17, "w": 5, "h": 3 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [ { "refId": "A", "expr": "sum(rate(qbittorrent_session_download_bytes[2m])) or vector(0)", "instant": true } ],
       "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
@@ -190,7 +190,7 @@
     {
       "type": "stat",
       "title": "UL Speed",
-      "gridPos": { "x": 14, "y": 17, "w": 6, "h": 3 },
+      "gridPos": { "x": 14, "y": 17, "w": 5, "h": 3 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [ { "refId": "A", "expr": "sum(rate(qbittorrent_session_upload_bytes[2m])) or vector(0)", "instant": true } ],
       "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
@@ -204,7 +204,7 @@
     {
       "type": "stat",
       "title": "Ratio",
-      "gridPos": { "x": 20, "y": 17, "w": 4, "h": 3 },
+      "gridPos": { "x": 19, "y": 17, "w": 5, "h": 3 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [ { "refId": "A", "expr": "sum(qbittorrent_alltime_upload_bytes) / clamp_min(sum(qbittorrent_alltime_download_bytes), 1)", "instant": true } ],
       "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
@@ -218,57 +218,7 @@
     },
 
     {
-      "type": "row", "title": "Torrents", "collapsed": true, "gridPos": { "x": 0, "y": 20, "w": 24, "h": 1 },
-      "panels": [
-        {
-          "type": "timeseries",
-          "title": "Transfer Speed",
-          "gridPos": { "x": 0, "y": 21, "w": 12, "h": 7 },
-          "datasource": { "type": "prometheus", "uid": "prometheus" },
-          "targets": [
-            { "refId": "A", "expr": "sum(rate(qbittorrent_session_download_bytes[$__rate_interval]))", "legendFormat": "Download" },
-            { "refId": "B", "expr": "sum(rate(qbittorrent_session_upload_bytes[$__rate_interval]))", "legendFormat": "Upload" }
-          ],
-          "options": { "legend": { "displayMode": "list", "placement": "bottom", "calcs": ["lastNotNull", "max"] } },
-          "fieldConfig": {
-            "defaults": { "unit": "Bps", "decimals": 1, "custom": { "fillOpacity": 15, "lineWidth": 2, "showPoints": "never" } },
-            "overrides": [
-              { "matcher": { "id": "byName", "options": "Download" }, "properties": [ { "id": "color", "value": { "mode": "fixed", "fixedColor": "blue" } } ] },
-              { "matcher": { "id": "byName", "options": "Upload" }, "properties": [ { "id": "color", "value": { "mode": "fixed", "fixedColor": "green" } } ] }
-            ]
-          }
-        },
-        {
-          "type": "table",
-          "title": "Trackers",
-          "gridPos": { "x": 12, "y": 21, "w": 12, "h": 7 },
-          "datasource": { "type": "prometheus", "uid": "prometheus" },
-          "targets": [
-            { "refId": "A", "expr": "sum by (tracker_name) (qbittorrent_tracker_torrents)", "instant": true, "format": "table" },
-            { "refId": "B", "expr": "sum by (tracker_name) (qbittorrent_tracker_total_size_bytes)", "instant": true, "format": "table" },
-            { "refId": "C", "expr": "sum by (tracker_name) (qbittorrent_tracker_uploaded_bytes)", "instant": true, "format": "table" },
-            { "refId": "D", "expr": "sum by (tracker_name) (qbittorrent_tracker_downloaded_bytes)", "instant": true, "format": "table" }
-          ],
-          "transformations": [
-            { "id": "joinByField", "options": { "byField": "tracker_name", "mode": "outer" } },
-            { "id": "organize", "options": {
-                "includeByName": { "tracker_name": true, "Value #A": true, "Value #B": true, "Value #C": true, "Value #D": true },
-                "indexByName": { "tracker_name": 0, "Value #A": 1, "Value #B": 2, "Value #C": 3, "Value #D": 4 },
-                "renameByName": { "tracker_name": "tracker", "Value #A": "torrents", "Value #B": "size", "Value #C": "uploaded", "Value #D": "downloaded" } } }
-          ],
-          "fieldConfig": {
-            "defaults": { "unit": "bytes", "decimals": 1 },
-            "overrides": [
-              { "matcher": { "id": "byName", "options": "torrents" }, "properties": [ { "id": "unit", "value": "none" }, { "id": "decimals", "value": 0 } ] }
-            ]
-          },
-          "options": { "sortBy": [ { "displayName": "torrents", "desc": true } ], "cellHeight": "sm" }
-        }
-      ]
-    },
-
-    {
-      "type": "row", "title": "Active alerts", "collapsed": true, "gridPos": { "x": 0, "y": 21, "w": 24, "h": 1 },
+      "type": "row", "title": "Active alerts", "collapsed": true, "gridPos": { "x": 0, "y": 20, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "table",
