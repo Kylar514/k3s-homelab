@@ -112,22 +112,32 @@
           "expr": "max by (name) (label_replace((1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info), \"name\", \"$1\", \"nodename\", \"(.*)\")) or max by (name) ((pve_memory_usage_bytes / pve_memory_size_bytes) * on(id) group_left(name) (pve_guest_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"} or pve_node_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"}))",
           "instant": true,
           "format": "table"
+        },
+        {
+          "refId": "D",
+          "expr": "max by (name) (label_replace((1 - node_memory_MemFree_bytes / node_memory_MemTotal_bytes) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info), \"name\", \"$1\", \"nodename\", \"(.*)\")) or max by (name) ((pve_memory_usage_bytes / pve_memory_size_bytes) * on(id) group_left(name) (pve_guest_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"} or pve_node_info{name=~\"(?i)(azir|bagend|corps|kaiju).*\"}))",
+          "instant": true,
+          "format": "table"
         }
       ],
       "transformations": [
         { "id": "joinByField", "options": { "byField": "name", "mode": "outer" } },
         { "id": "organize", "options": {
-            "includeByName": { "name": true, "ip": true, "Value #B": true, "Value #C": true },
-            "indexByName": { "name": 0, "ip": 1, "Value #B": 2, "Value #C": 3 },
-            "renameByName": { "name": "machine", "Value #B": "CPU", "Value #C": "RAM" } } }
+            "includeByName": { "name": true, "ip": true, "Value #B": true, "Value #C": true, "Value #D": true },
+            "indexByName": { "name": 0, "ip": 1, "Value #B": 2, "Value #C": 3, "Value #D": 4 },
+            "renameByName": { "name": "machine", "Value #B": "CPU", "Value #C": "RAM", "Value #D": "RAM (w/ cache)" } } }
       ],
       "fieldConfig": {
         "defaults": { "noValue": "–", "custom": { "align": "left" } },
         "overrides": [
-          { "matcher": { "id": "byRegexp", "options": "CPU|RAM" }, "properties": [
+          { "matcher": { "id": "byRegexp", "options": "^(CPU|RAM)$" }, "properties": [
             { "id": "unit", "value": "percentunit" }, { "id": "min", "value": 0 }, { "id": "max", "value": 1 },
             { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "basic" } },
             { "id": "thresholds", "value": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "orange", "value": 0.8 }, { "color": "red", "value": 0.95 } ] } } ] },
+          { "matcher": { "id": "byName", "options": "RAM (w/ cache)" }, "properties": [
+            { "id": "unit", "value": "percentunit" }, { "id": "min", "value": 0 }, { "id": "max", "value": 1 },
+            { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "basic" } },
+            { "id": "thresholds", "value": { "mode": "absolute", "steps": [ { "color": "blue", "value": null } ] } } ] },
           { "matcher": { "id": "byName", "options": "machine" }, "properties": [ { "id": "custom.width", "value": 180 } ] },
           { "matcher": { "id": "byName", "options": "ip" }, "properties": [ { "id": "custom.width", "value": 160 } ] }
         ]
