@@ -79,6 +79,9 @@ kube-prometheus-stack:
   grafana:
     fullnameOverride: grafana
     testFramework: { enabled: false }
+    grafana.ini:
+      dashboards:
+        default_home_dashboard_path: /tmp/dashboards/homelab.json
     admin:
       existingSecret: grafana-admin
       userKey: admin-user
