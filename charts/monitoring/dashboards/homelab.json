@@ -300,7 +300,7 @@
         {
           "type": "table",
           "title": "Active alerts",
-          "gridPos": { "x": 0, "y": 18, "w": 24, "h": 7 },
+          "gridPos": { "x": 0, "y": 32, "w": 24, "h": 7 },
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [ { "refId": "A", "expr": "ALERTS{alertstate=\"firing\", alertname!~\"Watchdog|InfoInhibitor\"}", "instant": true, "format": "table" } ],
           "transformations": [
@@ -327,7 +327,7 @@
         {
           "type": "table",
           "title": "Apps (traefik = through Traefik, direct = TCP to the app itself)",
-          "gridPos": { "x": 0, "y": 19, "w": 24, "h": 20 },
+          "gridPos": { "x": 0, "y": 33, "w": 24, "h": 20 },
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             { "refId": "A", "expr": "label_join(homelab:app_info{location!~\"$system\"}, \"key\", \"|\", \"location\", \"name\")", "instant": true, "format": "table" },
@@ -369,7 +369,7 @@
         {
           "type": "table",
           "title": "VMs (grey = stopped and not set to start at boot)",
-          "gridPos": { "x": 0, "y": 20, "w": 24, "h": 10 },
+          "gridPos": { "x": 0, "y": 34, "w": 24, "h": 10 },
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             { "refId": "A", "expr": "max by (id, name) (pve_guest_info{template!=\"1\", id!~\"qemu/9...\"})", "instant": true, "format": "table" },
@@ -417,7 +417,7 @@
         {
           "type": "timeseries",
           "title": "CPU",
-          "gridPos": { "x": 0, "y": 21, "w": 12, "h": 6 },
+          "gridPos": { "x": 0, "y": 35, "w": 12, "h": 6 },
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             { "refId": "A", "expr": "1 - avg(rate(node_cpu_seconds_total{instance=\"nasus\", mode=\"idle\"}[5m]))", "legendFormat": "CPU" }
@@ -435,7 +435,7 @@
         {
           "type": "timeseries",
           "title": "RAM",
-          "gridPos": { "x": 12, "y": 21, "w": 12, "h": 6 },
+          "gridPos": { "x": 12, "y": 35, "w": 12, "h": 6 },
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             { "refId": "A", "expr": "1 - node_memory_MemAvailable_bytes{instance=\"nasus\"} / node_memory_MemTotal_bytes{instance=\"nasus\"}", "legendFormat": "RAM" }
@@ -453,7 +453,7 @@
         {
           "type": "table",
           "title": "Filesystems",
-          "gridPos": { "x": 0, "y": 27, "w": 14, "h": 8 },
+          "gridPos": { "x": 0, "y": 41, "w": 14, "h": 8 },
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             { "refId": "A", "expr": "node_filesystem_size_bytes{instance=\"nasus\", fstype=~\"ext4|xfs|btrfs\", mountpoint!~\"/boot.*\"}", "instant": true, "format": "table" },
@@ -481,7 +481,7 @@
         {
           "type": "stat",
           "title": "md0 disks",
-          "gridPos": { "x": 14, "y": 27, "w": 5, "h": 8 },
+          "gridPos": { "x": 14, "y": 41, "w": 5, "h": 8 },
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             { "refId": "A", "expr": "node_md_disks{instance=\"nasus\", device=\"md0\", state=\"active\"}", "legendFormat": "active", "instant": true },
@@ -499,7 +499,7 @@
         {
           "type": "table",
           "title": "Disk health (SMART)",
-          "gridPos": { "x": 19, "y": 27, "w": 5, "h": 8 },
+          "gridPos": { "x": 19, "y": 41, "w": 5, "h": 8 },
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             { "refId": "A", "expr": "smartctl_device_smart_status{instance=\"nasus\"}", "instant": true, "format": "table" },
@@ -527,7 +527,7 @@
         {
           "type": "logs",
           "title": "Errors across everything (open in Explore to dig in)",
-          "gridPos": { "x": 0, "y": 22, "w": 24, "h": 14 },
+          "gridPos": { "x": 0, "y": 36, "w": 24, "h": 14 },
           "datasource": { "type": "loki", "uid": "loki" },
           "targets": [ { "refId": "A", "expr": "{host=~\".+\", container!=\"blackbox-exporter\"} |~ \"(?i)\\\\b(error|fatal|panic|exception)\\\\b\"" } ],
           "options": { "showTime": true, "wrapLogMessage": true, "sortOrder": "Descending" }
