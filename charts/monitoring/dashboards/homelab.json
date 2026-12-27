@@ -216,9 +216,80 @@
         }
       }
     },
+    {
+      "type": "table",
+      "title": "Downloading",
+      "gridPos": { "x": 0, "y": 20, "w": 12, "h": 6 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "qbittorrent" },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "http://qbittorrent.media.svc:8080/api/v2/torrents/info?filter=downloading",
+          "url_options": { "method": "GET" },
+          "columns": [
+            { "selector": "name", "text": "name", "type": "string" },
+            { "selector": "progress", "text": "progress", "type": "number" },
+            { "selector": "dlspeed", "text": "DL", "type": "number" },
+            { "selector": "size", "text": "size", "type": "number" },
+            { "selector": "eta", "text": "ETA", "type": "number" }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "noValue": "–", "custom": { "align": "left" } },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "progress" }, "properties": [
+            { "id": "unit", "value": "percentunit" }, { "id": "min", "value": 0 }, { "id": "max", "value": 1 }, { "id": "custom.width", "value": 140 },
+            { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "basic" } },
+            { "id": "thresholds", "value": { "mode": "absolute", "steps": [ { "color": "blue", "value": null }, { "color": "green", "value": 1 } ] } } ] },
+          { "matcher": { "id": "byName", "options": "DL" }, "properties": [ { "id": "unit", "value": "Bps" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 100 } ] },
+          { "matcher": { "id": "byName", "options": "size" }, "properties": [ { "id": "unit", "value": "bytes" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 90 } ] },
+          { "matcher": { "id": "byName", "options": "ETA" }, "properties": [ { "id": "unit", "value": "s" }, { "id": "decimals", "value": 0 }, { "id": "custom.width", "value": 85 } ] }
+        ]
+      },
+      "options": { "cellHeight": "sm", "sortBy": [ { "displayName": "progress", "desc": true } ] }
+    },
+    {
+      "type": "table",
+      "title": "Completed / Seeding",
+      "gridPos": { "x": 12, "y": 20, "w": 12, "h": 6 },
+      "datasource": { "type": "yesoreyeram-infinity-datasource", "uid": "qbittorrent" },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "http://qbittorrent.media.svc:8080/api/v2/torrents/info?filter=completed",
+          "url_options": { "method": "GET" },
+          "columns": [
+            { "selector": "name", "text": "name", "type": "string" },
+            { "selector": "size", "text": "size", "type": "number" },
+            { "selector": "ratio", "text": "ratio", "type": "number" },
+            { "selector": "upspeed", "text": "UL", "type": "number" },
+            { "selector": "state", "text": "state", "type": "string" }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "noValue": "–", "custom": { "align": "left" } },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "size" }, "properties": [ { "id": "unit", "value": "bytes" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 90 } ] },
+          { "matcher": { "id": "byName", "options": "ratio" }, "properties": [ { "id": "decimals", "value": 2 }, { "id": "custom.width", "value": 70 } ] },
+          { "matcher": { "id": "byName", "options": "UL" }, "properties": [ { "id": "unit", "value": "Bps" }, { "id": "decimals", "value": 1 }, { "id": "custom.width", "value": 95 } ] },
+          { "matcher": { "id": "byName", "options": "state" }, "properties": [ { "id": "custom.width", "value": 95 } ] }
+        ]
+      },
+      "options": { "cellHeight": "sm", "sortBy": [ { "displayName": "UL", "desc": true } ] }
+    },
 
     {
-      "type": "row", "title": "Active alerts", "collapsed": true, "gridPos": { "x": 0, "y": 20, "w": 24, "h": 1 },
+      "type": "row", "title": "Active alerts", "collapsed": true, "gridPos": { "x": 0, "y": 26, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "table",
@@ -245,7 +316,7 @@
     },
 
     {
-      "type": "row", "title": "Apps (details)", "collapsed": true, "gridPos": { "x": 0, "y": 22, "w": 24, "h": 1 },
+      "type": "row", "title": "Apps (details)", "collapsed": true, "gridPos": { "x": 0, "y": 27, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "table",
@@ -287,7 +358,7 @@
     },
 
     {
-      "type": "row", "title": "Proxmox VMs", "collapsed": true, "gridPos": { "x": 0, "y": 23, "w": 24, "h": 1 },
+      "type": "row", "title": "Proxmox VMs", "collapsed": true, "gridPos": { "x": 0, "y": 28, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "table",
@@ -335,7 +406,7 @@
     },
 
     {
-      "type": "row", "title": "nasus", "collapsed": true, "gridPos": { "x": 0, "y": 24, "w": 24, "h": 1 },
+      "type": "row", "title": "nasus", "collapsed": true, "gridPos": { "x": 0, "y": 29, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "timeseries",
@@ -445,7 +516,7 @@
     },
 
     {
-      "type": "row", "title": "Logs", "collapsed": true, "gridPos": { "x": 0, "y": 25, "w": 24, "h": 1 },
+      "type": "row", "title": "Logs", "collapsed": true, "gridPos": { "x": 0, "y": 30, "w": 24, "h": 1 },
       "panels": [
         {
           "type": "logs",

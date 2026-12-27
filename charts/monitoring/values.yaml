@@ -98,11 +98,19 @@ kube-prometheus-stack:
       enabled: true
       storageClassName: local-path
       size: 1Gi
+    plugins:
+      - yesoreyeram-infinity-datasource
     additionalDataSources:
       - name: Loki
         uid: loki
         type: loki
         url: http://loki.monitoring.svc:3100
+      - name: qBittorrent
+        uid: qbittorrent
+        type: yesoreyeram-infinity-datasource
+        jsonData:
+          allowedHosts:
+            - http://qbittorrent.media.svc:8080
     dashboardProviders:
       dashboardproviders.yaml:
         apiVersion: 1
