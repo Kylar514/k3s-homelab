@@ -21,25 +21,6 @@
       ],
       "automerge": true,
       "automergeType": "branch"
-    },
-    {
-      "matchFileNames": [
-        "charts/monitoring/Chart.yaml"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "groupName": "monitoring minor/patch"
-    },
-    {
-      "matchFileNames": [
-        "charts/monitoring/Chart.yaml"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "groupName": "monitoring major"
     }
   ]
 }
