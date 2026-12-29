@@ -4,7 +4,7 @@ metadata:
   name: adguardhome-sync
   namespace: infra
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: adguardhome-sync
