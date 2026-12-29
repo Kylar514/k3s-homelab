@@ -88,6 +88,9 @@ kube-prometheus-stack:
     fullnameOverride: grafana
     testFramework: { enabled: false }
     grafana.ini:
+      # lets Home Assistant show Grafana in a Webpage dashboard (iframe)
+      security:
+        allow_embedding: true
       dashboards:
         default_home_dashboard_path: /tmp/dashboards/homelab.json
     admin:
