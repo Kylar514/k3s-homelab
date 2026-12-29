@@ -21,7 +21,7 @@ spec:
             - name: ORIGIN_URL
               value: 'http://10.0.40.3:85'
             - name: ORIGIN_USERNAME
-              value: 'admin'
+              value: 'adguard'
             - name: ORIGIN_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -32,7 +32,7 @@ spec:
             - name: REPLICA1_URL
               value: 'http://10.0.40.4:85'
             - name: REPLICA1_USERNAME
-              value: 'admin'
+              value: 'adguard'
             - name: REPLICA1_PASSWORD
               valueFrom:
                 secretKeyRef:
