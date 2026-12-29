@@ -1,18 +1,18 @@
 dependencies:
 - name: kube-prometheus-stack
   repository: https://prometheus-community.github.io/helm-charts
-  version: 96.9.3
+  version: 96.10.0
 - name: prometheus-blackbox-exporter
   repository: https://prometheus-community.github.io/helm-charts
   version: 12.1.1
 - name: loki
   repository: https://grafana.github.io/helm-charts
-  version: 7.7.0
+  version: 7.8.0
 - name: alloy
   repository: https://grafana.github.io/helm-charts
   version: 1.17.0
 - name: prometheus-pve-exporter
   repository: https://charts.christianhuth.de
-  version: 2.12.1
-digest: sha256:cff6b8f20358429e0a0ab2e6c293f5ab85d0c417f78a1e71fe7654466c54d9f2
-generated: "2026-12-26T02:12:39.605821758Z"
+  version: 2.13.0
+digest: sha256:dd8016d92c2b8efa43f30bdb730263def4aaf47e64c941ada9c8ee515c36a302
+generated: "2026-12-29T14:50:54.450474343Z"
