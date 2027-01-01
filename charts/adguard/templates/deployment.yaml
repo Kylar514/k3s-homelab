@@ -4,7 +4,9 @@ metadata:
   name: adguardhome-sync
   namespace: infra
 spec:
-  replicas: 0
+  replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: adguardhome-sync
@@ -13,11 +15,12 @@ spec:
       labels:
         app: adguardhome-sync
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: adguardhome-sync
-          image: ghcr.io/bakito/adguardhome-sync:latest
+          image: ghcr.io/bakito/adguardhome-sync:v0.10.4
           env:
-            # PHASE 1: nasus is origin (source of truth), K8s is replica
+            # Nasus is authoritative for rewrites and filtering.
             - name: ORIGIN_URL
               value: 'http://10.0.40.3:85'
             - name: ORIGIN_USERNAME
@@ -28,7 +31,7 @@ spec:
                   name: adguardhome-sync-credentials
                   key: origin-password
 
-            # Replica = K8s AdGuard, accessed via ClusterIP service
+            # adguard-02 on Proxmox
             - name: REPLICA1_URL
               value: 'http://10.0.40.4:85'
             - name: REPLICA1_USERNAME
@@ -39,7 +42,23 @@ spec:
                   name: adguardhome-sync-credentials
                   key: replica-password
 
-            # Sync every 5 minutes
+            # Keep network, upstream, logging and UI settings local to each server.
+            - { name: API_PORT, value: "0" }
+            - { name: FEATURES_DNS_REWRITES, value: "true" }
+            - { name: FEATURES_FILTERS_BLACKLIST, value: "true" }
+            - { name: FEATURES_FILTERS_WHITELIST, value: "true" }
+            - { name: FEATURES_FILTERS_USER_RULES, value: "true" }
+            - { name: FEATURES_DNS_SERVER_CONFIG, value: "false" }
+            - { name: FEATURES_DNS_ACCESS_LISTS, value: "false" }
+            - { name: FEATURES_DHCP_SERVER_CONFIG, value: "false" }
+            - { name: FEATURES_DHCP_STATIC_LEASES, value: "false" }
+            - { name: FEATURES_GENERAL_SETTINGS, value: "false" }
+            - { name: FEATURES_QUERY_LOG_CONFIG, value: "false" }
+            - { name: FEATURES_STATS_CONFIG, value: "false" }
+            - { name: FEATURES_TLS_CONFIG, value: "false" }
+            - { name: FEATURES_THEME, value: "false" }
+            - { name: FEATURES_CLIENT_SETTINGS, value: "false" }
+            - { name: FEATURES_SERVICES, value: "false" }
             - name: CRON
               value: '*/5 * * * *'
             - name: RUN_ON_START
